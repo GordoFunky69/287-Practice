@@ -439,3 +439,33 @@ const triple = number => {
 
 console.log("Triple:", triple(5));
 
+
+//JavaScript(5) - Slides 8-10
+//Clasees, Inhertitance, Getters and Setters 
+class BankAccount{
+constructor(balance){
+this._balance=balance;
+}
+get balance(){
+return balance;
+}
+set balance(amount){
+if(amount>=0){
+    this._balance=amount;
+}else{
+    console.log("Invalid balance!");
+}
+} 
+}
+const account new BankAccount (500);
+console.log(aacount.balance);
+account.balance=800;
+console.log(account.balance);
+account.balance=-200;
+console.log(account.balance);
+
+
+
+
+
+
