@@ -467,5 +467,58 @@ console.log(account.balance);
 
 
 
+// JavaScript (5) - Slides 11-13
+
+// Slide 11 - Static methods and private fields
+
+class Calculator {
+    static multiply(a, b) {
+        return a * b;
+    }
+}
+
+console.log(Calculator.multiply(5, 4));
+
+class Wallet {
+    #money = 0;
+
+    deposit(amount) {
+        this.#money += amount;
+    }
+
+    getMoney() {
+        return this.#money;
+    }
+}
+
+const myWallet = new Wallet();
+
+myWallet.deposit(200);
+myWallet.deposit(50);
+
+console.log(myWallet.getMoney());
+
+// Slide 12 - Wrapper objects
+
+const primitiveText = "SOEN";
+const wrappedText = new String("SOEN");
+
+console.log(typeof primitiveText);
+console.log(typeof wrappedText);
+console.log(primitiveText == wrappedText);
+console.log(primitiveText === wrappedText);
+
+// Slide 13 - Number object
+
+console.log(NaN === NaN);
+console.log(Number.isNaN(NaN));
+console.log(isNaN("Concordia"));
+console.log(Number.isNaN("Concordia"));
+
+console.log((5.6789).toFixed(2));
+console.log(typeof (5.6789).toFixed(2));
+
+
+
 
 
