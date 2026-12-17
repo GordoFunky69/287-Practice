@@ -541,5 +541,78 @@ const topThree = passingGrades.slice(0,3);
 console.log(topThree);
 
 
+// JavaScript (6) - Registration Validator
+
+// Part A - Email validation
+const userEmail = "student@concordia.ca";
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+console.log(emailPattern.test(userEmail));
+
+
+// Part B - Phone number validation
+const userPhone = "514-848-2424";
+const phonePattern = /^\d{3}-\d{3}-\d{4}$/;
+
+console.log(phonePattern.test(userPhone));
+
+
+// Part C - Password validation
+// At least 8 characters, using letters, numbers and underscores
+const userPassword = "Diego123";
+const passwordPattern = /^\w{8,}$/;
+
+console.log(passwordPattern.test(userPassword));
+
+
+// Part D - Clean user input
+const dirtyPhone = "514 848 2424";
+const cleanPhone = dirtyPhone.replace(/\s/g, "");
+
+console.log(cleanPhone);
+
+
+// Part E - Separate user interests
+const userInterests = "Soccer, Programming, Gym, Gaming";
+const interests = userInterests.split(/,\s*/);
+
+console.log(interests);
+
+
+// Part F - Extract phone number components
+const phoneResult = /(\d{3})-(\d{3})-(\d{4})/.exec(userPhone);
+
+if (phoneResult !== null) {
+    console.log("Full number: " + phoneResult[0]);
+    console.log("Area code: " + phoneResult[1]);
+    console.log("Prefix: " + phoneResult[2]);
+    console.log("Line number: " + phoneResult[3]);
+}
+
+
+// Part G - Combine everything
+function validateRegistration(email, phone, password) {
+
+    if (!emailPattern.test(email)) {
+        return "Invalid email";
+    }
+
+    if (!phonePattern.test(phone)) {
+        return "Invalid phone number";
+    }
+
+    if (!passwordPattern.test(password)) {
+        return "Invalid password";
+    }
+
+    return "Registration input is valid!";
+}
+
+console.log(validateRegistration(userEmail, userPhone, userPassword));
+
+console.log(validateRegistration("invalidEmail", userPhone, userPassword));
+
+// These are basic client-side format checks.
+// The server must independently validate all inputs.
 
 
