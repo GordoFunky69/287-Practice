@@ -519,6 +519,27 @@ console.log((5.6789).toFixed(2));
 console.log(typeof (5.6789).toFixed(2));
 
 
+// JavaScript (5) - Slides 17-19
+// Student Grade Analyzer
+
+const examGrades = [75, 42, 95, 60, 88];
+examGrades.push(100);
+examGrades.unshift(55);
+examGrades.pop();
+console.log(examGrades);
+
+const bonusGrades = examGrades.map(x=>x+5);//we use map so we can transform an element
+const passingGrades=bonusGrades.filter(x => x>=50) // Using filter() array called passingGrades containing only the grades greater than or equal to 50 from bonusGrades.
+console.log(passingGrades);
+const totalGrades=passingGrades.reduce((acc, x) => acc+x,0); // Using reduce()
+console.log(totalGrades);
+const averageGrade = (totalGrades / passingGrades.length).toFixed(2);
+console.log(averaGrade);
+passingGrades.sort((a,b)=>b-a);//sorting from higher to lower
+console.log(passingGrades);
+const topThree = passingGrades.slice(0,3);
+console.log(topThree);
+
 
 
 
