@@ -189,4 +189,56 @@ p{
 /*Dark mode*/
 
 
+#smartRegistration {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+}
 
+#registrationForm input:not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+#registrationForm input:focus {
+    outline: 2px solid dodgerblue;
+}
+
+#registrationForm input:focus:valid {
+    border: 2px solid green;
+}
+
+#registrationForm input:focus:invalid {
+    border: 2px solid red;
+}
+
+#registrationForm button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#registrationForm button[type="submit"] {
+    background-color: dodgerblue;
+    color: white;
+}
+
+#registrationForm button[type="reset"] {
+    background-color: gray;
+    color: white;
+}
+
+#passwordFeedback,
+#confirmFeedback,
+#registrationMessage {
+    font-size: 14px;
+    font-weight: bold;
+}
