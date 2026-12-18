@@ -214,7 +214,50 @@
     <p>I'm getting better at CSS!</p>
 </section>
 
+<section id="courseDashboard">
+  
+  <h2>Course Selection Dashboard</h2>
+  
+<h3>Select your courses:</h3>
+  <label>
+    <input type="checkbox" name="courses" value="SOEN 228">
+    COMP 228
+  </label>
+      <br>
+    <label>
+    <input type="checkbox" name="courses" value="COMP 352">
+      COMP 352
+  </label>
+  <br>
+    <label>
+    <input type="checkbox" name="courses" value="SOEN 341">
+      SOEN 341
+  </label>
+<br>
+    <label>
+    <input type="checkbox" name="courses" value="COMP 232">
+      COMP 232
+  </label>
+  <br><br>
 
+  <button onclick="displayCourses()">Display Courses</button>
+
+  <button onclick="toggleDarkMode()">Dark Mode</button>
+
+  <button onclick="resetDashboard()">Reset</button>
+ 
+  
+  <h3>Selected Courses</h3>
+<p id="courseCount">Courses selected :0</p>
+
+  <ul id="selectedCourses"></ul>
+
+<h3>Add a custom course</h3>
+<input type="text" id="customCourse" placeholder="Enter new course code">
+  <button onclick="addCourse()">Add course</button>
+</section>
+
+  
       
     </main>
     <footer>
