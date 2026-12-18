@@ -670,6 +670,29 @@ function toggleDarkMode() {
 }
 
 
+function resetDashboard() {
+
+    // Uncheck all courses
+    const courses = document.querySelectorAll('input[name="courses"]');
+
+    courses.forEach(el => {
+        el.checked = false;
+    });
+
+    // Remove custom courses
+    document.getElementById("extraCourses").textContent = "";
+
+    // Clear the input field
+    document.getElementById("customCourse").value = "";
+
+    // Restore light mode
+    document.body.classList.remove("dark");
+
+    // Update the selected courses and counter
+    displayCourses();
+}
+
+
 
 
 
