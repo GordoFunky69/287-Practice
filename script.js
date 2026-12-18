@@ -694,6 +694,131 @@ function resetDashboard() {
 
 
 
+//5.3 validation
+document.addEventListener("DOMContentLoaded", function() {
+
+    const form = document.getElementById("registrationForm");
+    const username = document.getElementById("regUsername");
+    const password = document.getElementById("regPassword");
+    const confirm = document.getElementById("regConfirm");
+
+    const passwordFeedback =
+        document.getElementById("passwordFeedback");
+
+    const confirmFeedback =
+        document.getElementById("confirmFeedback");
+
+    const message =
+        document.getElementById("registrationMessage");
+
+
+    // Check if passwords match
+
+    function checkPasswords() {
+
+        if (confirm.value === "") {
+
+            confirmFeedback.textContent = "";
+
+        } else if (password.value !== confirm.value) {
+
+            confirmFeedback.textContent = "Passwords do not match!";
+            confirmFeedback.style.color = "red";
+
+        } else {
+
+            confirmFeedback.textContent = "Passwords match!";
+            confirmFeedback.style.color = "green";
+
+        }
+
+    }
+
+
+    // Live password validation
+
+    password.addEventListener("input", function() {
+
+        message.textContent = "";
+
+        if (password.value.length < 8) {
+
+            passwordFeedback.textContent =
+                "Password must contain at least 8 characters.";
+
+            passwordFeedback.style.color = "red";
+
+        } else {
+
+            passwordFeedback.textContent = "Valid password!";
+            passwordFeedback.style.color = "green";
+
+        }
+
+        checkPasswords();
+
+    });
+
+
+    // Live confirmation validation
+
+    confirm.addEventListener("input", function() {
+
+        message.textContent = "";
+        checkPasswords();
+
+    });
+
+
+    // Validate form submission
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        if (password.value !== confirm.value) {
+
+            message.textContent = "Registration failed!";
+            message.style.color = "red";
+
+            confirmFeedback.textContent = "Passwords do not match!";
+            confirmFeedback.style.color = "red";
+
+            confirm.focus();
+
+            return;
+
+        }
+
+        const registeredUsername = username.value;
+
+        form.reset();
+
+        message.textContent =
+            `Validation successful! Welcome, ${registeredUsername}!`;
+
+        message.style.color = "green";
+
+    });
+
+
+    // Clear feedback when resetting the form
+
+    form.addEventListener("reset", function() {
+
+        passwordFeedback.textContent = "";
+        confirmFeedback.textContent = "";
+        message.textContent = "";
+
+    });
+
+});
+
+
 
 
 
