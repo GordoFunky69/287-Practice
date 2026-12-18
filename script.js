@@ -616,3 +616,65 @@ console.log(validateRegistration("invalidEmail", userPhone, userPassword));
 // The server must independently validate all inputs.
 
 
+
+//methods for the course list checkboxes that are on the website
+function displayCourses(){
+const selected = document.querySelectorAll(`input[name="courses"]:checked`);//select all the ones that are cheked
+    //Dynamically display selected courses
+const list= document.getElementById("selectedCourses");
+list.textContent="";
+    
+    selected.forEach(el=>{//forEach() to print the values of the checked boxes
+        console.log(el.value);
+        const item = document.createElement("li");
+        item.textContent=el.value;
+        list.appendChild(item);
+    });
+
+const count = document.getElementById("courseCount");
+//"selected" is the NodeList containing all our checked checkboxes.
+    count.textContent = `Courses selected: ${selected.length}`; //${...}Inserts a JavaScript expression into a string   
+}
+
+//Add custom courses dynamically
+function addCourse(){
+const input = document.getElementById("customCourse");
+const courseName= input.value.trim() //here we get the users input
+//validate the input
+if(courseName===""){
+    alert("Please enter a course code!");
+    return;}
+
+    //Create a new checkbox
+    const checkbox = document.createElement("input");
+    checkbox.type="checkbox";
+    checkbox.name="courses";
+    checkbox.value=courseName;
+
+    //create a label
+    const label = document.createElement("label");
+    label.appenChild(checkbox);
+    label.append(" " + courseName);
+
+    //Insert the label into the website
+    const container = document.getElementById("extraCourses");
+     container.appendChild(label);
+     container.appendChild(document.createElement("br"));
+     // Clear the input field
+    input.value = "";
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+    
+
